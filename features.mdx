@@ -1,0 +1,122 @@
+---
+title: Core Features
+description: Learn how to leverage Oleg Gusev's tools for effective documentation organization and management.
+---
+
+## Overview
+
+Oleg Gusev provides a powerful documentation space where you organize projects, collaborate with teams, and customize your content. Use page hierarchies to structure knowledge bases, share securely with stakeholders, search efficiently, and tailor themes to match your brand.
+
+<Columns cols={2}>
+  <Card title="Organize" icon="folder" href="#page-hierarchy">
+    Build nested page structures for complex projects.
+  </Card>
+  <Card title="Collaborate" icon="users" href="#collaboration">
+    Invite teams and control access levels.
+  </Card>
+  <Card title="Search" icon="search" href="#search">
+    Find content instantly across your docs.
+  </Card>
+  <Card title="Customize" icon="palette" href="#customization">
+    Apply themes and layouts to your space.
+  </Card>
+</Columns>
+
+## Page Hierarchy and Organization
+
+Create intuitive structures with nested pages and sections. Start with a root page, then add child pages for subtopics. This mirrors your project's architecture, making navigation predictable.
+
+<Steps>
+  <Step title="Create Root Page" icon="file">
+    Navigate to your dashboard and click `New Page`. Enter a title like "Project Overview".
+  </Step>
+  <Step title="Add Child Pages" icon="plus">
+    Open the root page, then use the sidebar to `Add Child`. Name them "API Reference" or "User Guide".
+  </Step>
+  <Step title="Reorder and Nest" icon="move">
+    Drag pages in the sidebar to reorder or nest deeper levels.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Root: Project Docs] --> B[Getting Started]
+    A --> C[API Reference]
+    B --> D[Installation]
+    B --> E[Configuration]
+    C --> F[Endpoints]
+    C --> G[Authentication]
+```
+
+<Callout kind="tip">
+  Limit nesting to three levels for optimal readability. Use frontmatter in MDX files to set custom titles and descriptions.
+</Callout>
+
+## Collaboration and Sharing Options
+
+Invite team members and share docs externally. Control permissions like view-only or edit access.
+
+<Tabs>
+  <Tab title="Team Invites" icon="users">
+    Go to `Settings > Collaborators`. Enter emails and select roles: `Admin`, `Editor`, or `Viewer`.
+
+    <CodeGroup tabs="CLI,UI">
+    ````bash
+    oleg invite user@example.com --role editor --project my-docs
+    ````
+    ````javascript
+    // In dashboard UI
+    await oleg.invite({
+      email: 'user@example.com',
+      role: 'editor'
+    });
+    ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="Public Sharing" icon="share">
+    Publish pages publicly or generate shareable links with expiration.
+
+    Set visibility in page settings: `Public`, `Unlisted`, or `Private`.
+  </Tab>
+</Tabs>
+
+## Search and Navigation Tools
+
+Leverage full-text search and sidebar navigation. Search queries index titles, content, and tags instantly.
+
+- Use `Ctrl+K` for quick search.
+- Tag pages with `{["api", "guide"]}` in frontmatter for filtered results.
+- Breadcrumbs show your location in the hierarchy.
+
+<Expandable title="Advanced Search Filters" default-open="false">
+  Combine keywords: `auth API >2023`. Results prioritize recent updates.
+</Expandable>
+
+## Customization of Themes and Layouts
+
+Tailor your docs with custom themes using CSS variables and layouts.
+
+<CodeGroup tabs="Theme Config,Layout Override">
+````yaml
+# config.yaml
+theme:
+  primaryColor: "#3B82F6"
+  fontFamily: "Inter, sans-serif"
+  sidebarWidth: "280px"
+````
+````jsx
+// layout.mdx frontmatter
+---
+layout: custom-sidebar
+sidebar:
+  - title: "Quick Links"
+    href: "#features"
+---
+````
+</CodeGroup>
+
+<Callout kind="info">
+  Preview changes live in the editor. Brand colors like `#3B82F6` apply site-wide.
+</Callout>
+
+Customize further with plugins for analytics or embeds. Start organizing your first project today.

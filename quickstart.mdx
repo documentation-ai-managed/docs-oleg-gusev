@@ -1,0 +1,134 @@
+---
+title: Getting Started
+description: Set up your Oleg Gusev account and create your first documentation space in minutes.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have the following:
+
+<Callout kind="info">
+
+- A modern web browser like Chrome, Firefox, or Safari
+- An email address for account verification
+- Optional: A GitHub account for version control integration
+
+</Callout>
+
+## Create Your Account
+
+Sign up for Oleg Gusev in under 2 minutes.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="globe">
+    Navigate to [https://app.oleggusev.com](https://app.oleggusev.com) and click **Sign Up**.
+  </Step>
+  <Step title="Enter Your Details" icon="user">
+    Provide your email, name, and a secure password. Accept the terms of service.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for a verification link from `no-reply@oleggusev.com` and click it to activate your account.
+  </Step>
+  <Step title="Complete Onboarding" icon="check-circle">
+    Choose your plan (start with the free tier) and set up your profile preferences.
+  </Step>
+</Steps>
+
+## Create Your First Documentation Space
+
+Once logged in, build your project structure.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    Click **New Documentation Space** in the dashboard. Enter a name like `My Project Docs`.
+  </Step>
+  <Step title="Configure Basics" icon="settings">
+    Select your preferred theme color (`#3B82F6`) and enable features like search and analytics.
+  </Step>
+  <Step title="Generate Initial Pages" icon="file-text">
+    Use the wizard to auto-create pages: `introduction.mdx`, `quickstart.mdx`, and `changelog.mdx`.
+  </Step>
+</Steps>
+
+## Add and Structure Pages
+
+Organize content with a clear hierarchy.
+
+<Tabs>
+  <Tab title="Visual Editor" icon="edit-3">
+    Drag and drop pages in the sidebar. Create a new page via **+ New Page** and add H2 headings for sections.
+  </Tab>
+  <Tab title="Markdown Import" icon="upload">
+    Upload a ZIP of `.mdx` files. Ensure frontmatter uses valid YAML:
+
+    ```markdown
+    ---
+    title: My Page
+    description: Page summary here.
+    ---
+    ```
+
+  </Tab>
+  <Tab title="Git Sync" icon="git-branch">
+    Connect your GitHub repo. Push changes to `main` branch to auto-deploy.
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="MDX Frontmatter,Sidebar Config">
+  ```yaml
+  ---
+  title: "API Reference"
+  description: "Full API documentation."
+  sidebar:
+    - /api/introduction
+    - /api/endpoints
+  ---
+  ```
+  ```json
+  {
+    "spaceId": "your-space-id",
+    "pages": [
+      {"path": "/introduction", "title": "Overview"}
+    ]
+  }
+  ```
+</CodeGroup>
+
+## Interface Tour
+
+Familiarize yourself with the key areas.
+
+<Columns cols={2}>
+  <Card title="Navigation Sidebar" icon="sidebar">
+    Access all pages, search docs, and manage spaces. Use the search bar for quick navigation.
+  </Card>
+  <Card title="Editor Workspace" icon="edit">
+    Live preview MDX with syntax highlighting. Toggle between source and rendered views.
+  </Card>
+  <Card title="Preview Panel" icon="eye">
+    Real-time rendering shows how your docs appear to users.
+  </Card>
+  <Card title="Publish Settings" icon="globe">
+    Deploy changes with one click. Custom domains supported.
+  </Card>
+</Columns>
+
+## Next Steps
+
+<Callout kind="tip">
+
+Explore advanced features like custom components and API integrations. Your first space is live at `https://docs.oleggusev.com/your-space`!
+
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Customization" icon="palette" href="/configuration">
+    Learn advanced theming and layouts.
+  </Card>
+  <Card title="Collaboration" icon="users" href="/authentication">
+    Invite team members and manage permissions.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/changelog">
+    Set up Git workflows.
+  </Card>
+</Columns>

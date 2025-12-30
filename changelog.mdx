@@ -1,0 +1,151 @@
+---
+title: Changelog
+description: Review the latest updates, new features, and improvements in Oleg Gusev.
+---
+
+## Recent Updates
+
+Stay informed about the latest releases in Oleg Gusev. You receive new features, bug fixes, and performance improvements with each version. Check the tags to quickly identify the type of changes.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added advanced full-text search across all documentation pages
+- Introduced customizable themes with your brand color `#3B82F6`
+
+## Improvements
+
+- Enhanced page load times by `>30%` through optimized asset delivery
+- Improved mobile responsiveness for better viewing on all devices
+
+## Bug Fixes
+
+- Fixed navigation menu overlap on smaller screens
+- Resolved occasional markdown rendering issues in code blocks
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["bugfix", "improvement"]}>
+
+## Improvements
+
+- Upgraded editor with real-time collaboration support for teams
+- Added keyboard shortcuts like `<kbd>Ctrl</kbd>+<kbd>S</kbd>` for quick saves
+
+## Bug Fixes
+
+- Corrected file upload limits exceeding `>50MB`
+- Patched security vulnerability in public page sharing
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Launched core documentation management with MDX support
+- Integrated version control and changelog tracking
+
+## Breaking Changes
+
+- Updated configuration format from JSON to YAML for better readability
+
+## Initial Setup
+
+- Basic page creation and editing tools
+- Frontmatter support for metadata like `title` and `description`
+
+</Update>
+
+## Upcoming Roadmap
+
+Discover what's coming next to Oleg Gusev. These features prioritize user feedback for enhanced productivity.
+
+<Columns cols={3}>
+
+<Card title="AI-Powered Editing" icon="zap" href="/docs/features/ai-editing">
+
+Generate content and summaries automatically.
+
+</Card>
+
+<Card title="Advanced Analytics" icon="bar-chart-3" href="/docs/features/analytics">
+
+Track page views and engagement metrics.
+
+</Card>
+
+<Card title="Plugin Ecosystem" icon="puzzle" href="/docs/features/plugins">
+
+Extend functionality with community plugins.
+
+</Card>
+
+</Columns>
+
+## Migration Guide
+
+Upgrading Oleg Gusev is straightforward. Follow these steps to migrate from v1.0.0 to v1.2.0 without downtime.
+
+<Callout kind="info">
+
+Back up your documentation files before starting the migration.
+
+</Callout>
+
+<Steps>
+
+<Step title="Update Configuration" icon="settings">
+
+Convert your config from JSON to YAML format.
+
+<CodeGroup tabs="Before,After">
+
+````json
+{
+  "title": "Oleg Gusev",
+  "brandColor": "#3B82F6"
+}
+````
+
+````yaml
+title: Oleg Gusev
+brandColor: "#3B82F6"
+````
+
+</CodeGroup>
+
+</Step>
+
+<Step title="Run Migration Script" icon="play">
+
+Execute the built-in migration tool.
+
+````bash
+npx oleg-gusev migrate --from v1.0.0 --to v1.2.0
+````
+
+</Step>
+
+<Step title="Test Your Pages" icon="check-circle">
+
+Verify rendering on a staging site at `https://staging.example.com`.
+
+</Step>
+
+</Steps>
+
+<Expandable title="Detailed Migration Notes" default-open="false">
+
+If you encounter issues with custom components, update any `{variable}` references to use proper backtick escaping in prose.
+
+No data loss occurs during migration, but review `<ParamField>` usages for deprecated attributes.
+
+</Expandable>
+
+<Callout kind="tip">
+
+Subscribe to updates via the dashboard at `https://dashboard.example.com/notifications` to stay ahead.
+
+</Callout>
